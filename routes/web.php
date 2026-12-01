@@ -8,7 +8,7 @@ use App\Models\Album;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'public.albums', ['albums' => Album::get()]);
+Route::get('/', [GalleryController::class, 'index']); //modificata la rotta di default localhost
 
 Route::get('/dashboard', function (Request $request) {
     $albums = Album::withCount('photos')->where('user_id', Auth::id())->get();
@@ -24,10 +24,12 @@ Route::middleware('auth')->prefix('dashboard')->group(function () { //posso pass
     Route::resource('photos', PhotosController::class);
 });
 
-Route::prefix('public')->group(function () {
-    Route::get('albums', [GalleryController::class, 'index']);
-    Route::get('albums/{album}/images', [GalleryController::class, 'showAlbumImages'])
+Route::prefix('public/albums')->group(function () {
+    Route::get('/', [GalleryController::class, 'index']);
+    Route::get('{album}/images', [GalleryController::class, 'showAlbumImages'])
     ->name('gallery.album.images');
+    Route::get('{category}', [GalleryController::class, 'showAlbumByCategory'])
+        ->name('gallery.albums.category');
 });
 
 require __DIR__.'/auth.php';

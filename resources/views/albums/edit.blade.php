@@ -11,6 +11,7 @@
             <input class="form-control" type="text" name="album_name" id="album_name" value="{{$album->album_name}}">
         </div>
 
+        @include('components.category_combo')
         <x-fileupload :instance="$album" :path="$album->path"/>
 
         <div class="form-group px-3 my-3">
@@ -21,5 +22,6 @@
             <button class="btn btn-primary">UPDATE</button>
         </div>
     </form>
+
 </x-default>
 

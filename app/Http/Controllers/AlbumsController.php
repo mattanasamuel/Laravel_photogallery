@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AlbumRequest;
 use App\Models\Album;
+use App\Models\AlbumCategories;
 use App\Models\Photo;
 use App\Models\User;
 use Exception;
@@ -98,7 +99,11 @@ class AlbumsController extends Controller
     {
 
         //dd(ini_get('xdebug.mode'), ini_get('xdebug.start_with_request'), ini_get('xdebug.client_host'), php_ini_scanned_files());
-        return view('albums.create')->withAlbum(new Album());
+        //return view('albums.create')->withAlbum(new Album());
+        return view('albums.create')->with([
+            'album' => new Album(),
+            'categories' => AlbumCategories::where('user_id', Auth::id())->get()
+        ]);
     }
 
     /**
@@ -143,7 +148,11 @@ class AlbumsController extends Controller
         $res = $album->save();
         if($request->hasFile('file_path')){
             $this->processFile($request, $album); //metadati
-            $album->save();
+            $res = $album->save();
+        }
+        //se l'album è stato salvato lo abbino alle sue categorie
+        if($res && $request->has('categories')){
+            $album->categories()->attach($request->input('categories'));
         }
 
         $message = 'album ' . $data['album_name'] . ($res ? ' created' : ' not created');
@@ -176,20 +185,13 @@ class AlbumsController extends Controller
     } */
     public function edit(Album $album)
     {
-        //dd($album->user);
+        $selectedCategories = $album->categories()->get()->pluck('id')->toArray();
 
-        //Gate::authorize('update', $album);
-        /*
-        if(Gate::denies('manage-album', $album)) //user viene passato automaticamente
-            abort(401);
-        */
-        /*
-        if($album->user_id != Auth::id())
-            abort(401);
-        else
-            return view('albums.edit')->withAlbum($album);
-        */
-        return view('albums.edit')->withAlbum($album);
+        return view('albums.edit')->with([
+            'album' => $album,
+            'categories' => AlbumCategories::where('user_id', Auth::id())->get(),
+            'selectedCategories' => $selectedCategories
+        ]);
 
     }
 
@@ -224,17 +226,15 @@ class AlbumsController extends Controller
     } */
 
     public function update(AlbumRequest $request, Album $album){ //album è un istanza di Album, non un integer (pk)
-        /*
-        if(Gate::denies('manage-album', $album)) //user viene passato automaticamente
-            abort(401); */
-        //Gate::authorize('update', $album);
+        //dd($request->input('categories'));
         $data = $request->only(['album_name', 'description']);
-        //$album->album_name = $data['album_name'];
-        //$res = $album->save();
         if($request->hasFile('file_path')){
             $this->processFile($request, $album);
         }
         $res = $album->update($data);
+        if($res && $request->has('categories')){
+            $album->categories()->sync($request->input('categories')); //se non c'è le aggiunge, se esistono le lascia
+        }
         $message = 'Album con id=' . $album->id . ($res ? ' aggiornato' : ' non aggiornato');
         //carico i dati in sessione
         session()->flash('message', $message);
