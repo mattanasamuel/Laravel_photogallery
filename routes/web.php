@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\NewAlbumCreated;
 use App\Http\Controllers\AlbumsController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\PhotosController;
@@ -7,6 +8,12 @@ use App\Http\Controllers\ProfileController;
 use App\Models\Album;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+
+Route::get('testEvent', function(){
+    $album = Album::first();
+    //dd($album);
+    event(new NewAlbumCreated($album));
+});
 
 Route::get('/', [GalleryController::class, 'index']); //modificata la rotta di default localhost
 

@@ -33,7 +33,7 @@
                         </a>
 
                     @endif
-                    <a href="{{route('albums.index', ['album' => $album->id])}}" class="btn btn-danger">
+                    <a href="{{route('albums.destroy', ['album' => $album->id])}}" class="btn btn-danger">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
                             <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
                         </svg>
@@ -49,33 +49,6 @@
     </ul>
     <x-slot:script>
 
-        /*
-        $(document).ready(function(){
-        $('ul').on('click', 'a.btn-danger', function(evt){ //intercetto il clic su un elemento ul
-        evt.preventDefault(); //prevengo il browser da seguire l'href nel tag a
-        // const urlAlbum = evt.target.getAttribute('href');
-        let btn = $(this) //salvo il riferimento al bottone, avvolgo dentro le parentesi per renderlo elemento jquery
-        const urlAlbum = btn.attr('href') //leggo l'elemento href nel bottone, this è sempre l'elemento che invoca la funzione
-        console.log(urlAlbum)
-        $.ajax(urlAlbum, {
-        method:'DELETE',
-        complete:function(resp){
-
-        window.location.reload();
-        },
-        success:function(resp){
-        console.log(resp.rows) //file json stringizzato della risposta pervenuta dal metodo destroy del controller
-        alert('eliminazione riuscita')
-        },
-        error:function(resp){
-        alert('errore eliminazione: ' . resp.rows)
-        }
-        })
-        })
-        })
-        vecchio metodo con javascript
-        */
-
         $(document).ready(function(){
         $('div.alert').fadeOut(5000) //per far scomparire l'elemento banner dopo 5 secondi
         $('ul').on('click', 'a.btn-danger', function(evt){
@@ -84,10 +57,6 @@
         let element = url.split('/').pop() //restituisce l'ultimo elemento dell'array split
         let li = evt.target.closest('li')
         //li = $(this).closest('li')
-
-
-
-        //nuovo con ajax
 
         $.ajax(url, {
         method: 'DELETE',
@@ -108,7 +77,7 @@
 
         error: function(resp){
         $('div.alert')
-        .text('elemento ' + resp + ' NON eliminato!')
+        .text('elemento ' + resp.text + ' NON eliminato!')
         .removeClass('alert-info alert-success')
         .addClass('alert-danger')
         .show().fadeOut(5000);

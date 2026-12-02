@@ -268,10 +268,13 @@ class AlbumsController extends Controller
     public function destroy(Album $album):int //
     {
         //Gate::authorize('delete', $album);
+
         $thumbnail = $album->album_thumb;
         $res = $album->delete();
         if($thumbnail){
             Storage::delete($thumbnail); //eliminazione dell'immagine dallo storage insieme all'album
+            //$album->categories()->detach($album->categories->pluck('id')); //delete con where sugli id di categoria delle categorie dell'album
+            $album->categories()->detach(); //sottinteso, detach elimina tutte le associazioni di album nella pivot
         }
         return $res;
     }
