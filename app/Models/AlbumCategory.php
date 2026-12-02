@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
@@ -30,6 +31,7 @@ class AlbumCategory extends Model
 {
     /** @use HasFactory<\Database\Factories\AlbumCategoryFactory> */
     use HasFactory;
+    use SoftDeletes;
     protected $table = 'album_category'; //questo model deve leggere e scrivere esclusivamente nella tabella category, ignora la convenzione con i nomi plurali per le pivot
 
     #TODO scriversi come cazzo funzionano i metodi eloquent nei model per le tabelle pivot

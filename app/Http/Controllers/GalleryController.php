@@ -28,7 +28,11 @@ class GalleryController extends Controller
     }
 
     public function showAlbumByCategory(AlbumCategories $category){
-        $albums = $category->albums()->latest()->get();
+        $categoryName = $category->category_name; //scope esterno
+        $albums = Album::with('categories') //scope interno
+            ->whereHas('categories', function($query) use ($categoryName) { //use serve per passare tra scopes
+            $query->where('category_name', $categoryName);
+        })->get();
 
         return view('public.albums')->with([
             'albums'=> $albums,

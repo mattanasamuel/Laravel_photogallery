@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
@@ -33,7 +34,8 @@ class AlbumCategories extends Model
 {
     /** @use HasFactory<\Database\Factories\AlbumCategoriesFactory> */
     use HasFactory;
-    #TODO scriversi come cazzo funzionano i metodi eloquent nei model per le tabelle pivot
+    use SoftDeletes;
+
     public function albums (): BelongsToMany
     {
         return $this->belongsToMany(Album::class, 'album_category', 'album_category_id', 'album_id')->withTimestamps(); //la related pivot key indica la foreign key dell'altra tabella al di là della pivot

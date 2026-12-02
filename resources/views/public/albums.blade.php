@@ -11,15 +11,20 @@
                         <p class="card-text">created {{$album->created_at->diffForHumans()}} by {{$album->user->name}}</p>
                         <div class="card">
                             <ul>
+                                @if($album->categories->count())
+                                    @foreach($album->categories as $category)
 
-                                @foreach($album->categories as $category)
-                                    <li><!-- tramite eloquent mi ottengo la subquery delle categorie per album con una join -->
-                                    <a @if(!isset($selected_category) || ($selected_category->id != $category->id))
-                                           href="{{route('gallery.albums.category', ['category' => $category->id ])}}"
-                                    @endif
-                                        >{{$category->category_name}}</a>
-                                    </li>
-                                @endforeach
+                                        <li><!-- tramite eloquent mi ottengo la subquery delle categorie per album con una join -->
+                                            <a @if(!isset($selected_category) || ($selected_category->category_name != $category->category_name))
+                                                   href="{{route('gallery.albums.category', ['category' => $category->id ])}}"
+                                                @endif
+                                            >{{$category->category_name}}</a>
+                                        </li>
+                                    @endforeach
+                                @else
+                                    <li>No categories yet!</li>
+                                @endif
+
 
                             </ul>
                         </div>
