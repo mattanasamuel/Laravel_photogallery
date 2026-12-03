@@ -7,6 +7,7 @@ use App\Http\Controllers\PhotosController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Album;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('testEvent', function(){
@@ -30,6 +31,11 @@ Route::middleware('auth')->prefix('dashboard')->group(function () { //posso pass
     Route::resource('albums', AlbumsController::class)->withoutMiddlewareFor(['index', 'show'], 'auth');//->middleware('auth'); //mappa le rotte in automatico, aggiunge il middleware
     Route::resource('photos', PhotosController::class);
 });
+Route::get('/tokens/create', function (Request $request) {
+    $token = $request->user()->createToken($request->token_name);
+
+    return ['token' => $token->plainTextToken];
+})->middleware('auth');
 
 Route::prefix('public/albums')->group(function () {
     Route::get('/', [GalleryController::class, 'index']);
