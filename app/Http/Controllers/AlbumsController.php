@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NewAlbumCreated;
 use App\Http\Requests\AlbumRequest;
 use App\Models\Album;
 use App\Models\AlbumCategories;
@@ -153,6 +154,7 @@ class AlbumsController extends Controller
         //se l'album è stato salvato lo abbino alle sue categorie
         if($res && $request->has('categories')){
             $album->categories()->attach($request->input('categories'));
+            event(new NewAlbumCreated($album));
         }
 
         $message = 'album ' . $data['album_name'] . ($res ? ' created' : ' not created');
