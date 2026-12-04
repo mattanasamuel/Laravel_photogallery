@@ -194,7 +194,6 @@ class AlbumsController extends Controller
             'categories' => AlbumCategories::where('user_id', Auth::id())->get(),
             'selectedCategories' => $selectedCategories
         ]);
-
     }
 
     /**
